@@ -120,6 +120,10 @@ dotnet test
 k6 run tests/load/booking-race-condition.js
 ```
 
+- **Distribution model:** SaaS + Freemium. Public catalog and session browsing are open; seat locking (`RedisSeatLockService`), booking creation, payment processing, ticket issuance/validation, and role checks run exclusively on the backend with PostgreSQL persistence.
+- **Data integrity targets:** bookings and seat allocations (`Bookings`, `ExpiredBookingWorker`), payment states and webhooks (`Payments`), ticket codes and validation (`Tickets`), and user credentials/roles/tokens (`Auth`, `PasswordHasher`, `JwtTokenService`).
+- **User-influenced inputs & risks:** command payloads (seat IDs, booking/payment/ticket parameters), auth tokens, and external/client requests. Client-side tampering is mitigated by server-side validation, state/ownership checks, database constraints, and `FluentValidation` (`ValidationBehaviour`).
+
 ---
 
 ## 📄 Документація
