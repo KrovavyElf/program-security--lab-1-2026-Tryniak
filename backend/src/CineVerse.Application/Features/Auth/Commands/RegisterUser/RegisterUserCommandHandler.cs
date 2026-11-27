@@ -55,10 +55,6 @@ public class RegisterUserCommandHandler : IRequestHandler<RegisterUserCommand, G
         }
         catch (DbUpdateException ex) when (IsUniqueConstraintViolation(ex))
         {
-            // Страховка понад перевірку AnyAsync вище: якщо два запити з однаковим email/телефоном
-            // прийшли practически одночасно, обидва можуть пройти AnyAsync ДО того, як перший встигне
-            // зробити SaveChanges — тоді другий впаде саме тут, на UNIQUE-обмеженні БД. Без цього catch
-            // користувач отримав би сирий необроблений 500 замість зрозумілого "email вже зайнято".
             throw new ConflictException(
                 $"Email \"{request.Email}\" або телефон \"{request.Phone}\" вже використовується (можливо, щойно зареєстровано паралельним запитом).");
         }
@@ -67,9 +63,6 @@ public class RegisterUserCommandHandler : IRequestHandler<RegisterUserCommand, G
 
         return user.Id;
     }
-
-    /// <summary>PostgreSQL повертає SQLSTATE 23505 (unique_violation) при порушенні UNIQUE-індексу.
-    /// Перевіряємо саме код помилки, а не текст повідомлення, — стабільно між версіями/локалями.</summary>
     private static bool IsUniqueConstraintViolation(DbUpdateException ex) =>
         ex.InnerException is PostgresException { SqlState: "23505" };
 }

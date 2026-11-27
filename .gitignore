@@ -1,0 +1,27 @@
+# Секрети та локальна конфігурація — НІКОЛИ не комітити (шаблон: .env.example)
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# .NET збірка
+**/bin/
+**/obj/
+*.user
+.vs/
+
+# Журнали та резервні копії (містять дані користувачів)
+**/logs/
+*.log
+backups/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# IDE / ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+Виконайте в корені проєкту ПІСЛЯ копіювання файлів (локальний .env залишається на диску, лише перестає відстежуватись git):
+
+git rm -r --cached .env
+git rm -r --cached backend/src/CineVerse.Application/obj backend/src/CineVerse.Infrastructure/obj backend/src/CineVerse.WebApi/obj backend/src/CineVerse.Domain/obj
+git rm -r --cached backend/src/CineVerse.WebApi/logs
+git rm --cached frontend/tsconfig.app.tsbuildinfo frontend/tsconfig.node.tsbuildinfo
+git add -A
+git commit -m "[LAB-7-8] Логування, аудит, моніторинг, резервне копіювання"
+git push
+
+Якщо якоїсь із папок немає - просто пропустіть відповідний рядок.
+Після цього змініть POSTGRES_PASSWORD, JWT_SECRET, PAYMENT_WEBHOOK_SECRET у .env: старі значення лишились в історії git.
